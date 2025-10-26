@@ -1,0 +1,23 @@
+﻿using FluentValidation;
+using ProductClientHub.Communication.Requests;
+
+namespace ProductClientHub.API.UseCases.Products.SharedValidator
+{
+    public class RequestProductValidator : AbstractValidator<RequestProductJson>
+    {
+        public RequestProductValidator()
+        {
+            RuleFor(product => product.Name)
+                .NotEmpty().WithMessage("O campo Nome é obrigatório.")
+                .MaximumLength(100).WithMessage("O campo Nome deve ter no máximo 100 caracteres.");
+            RuleFor(product => product.Brand)
+                .NotEmpty().WithMessage("O campo Marca é obrigatório.")
+                .MaximumLength(50).WithMessage("O campo Marca deve ter no máximo 50 caracteres.");
+            RuleFor(product => product.Price)
+                .GreaterThan(0).WithMessage("O campo Preço deve ser maior que zero.");
+        }
+
+    }
+    
+    
+}
